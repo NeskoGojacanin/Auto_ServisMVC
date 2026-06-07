@@ -1,0 +1,59 @@
+@model IEnumerable<Auto_ServisMVC.Models.Klijent>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.prezime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.telefon)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.adresa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.id_korisnik)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.ime)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.prezime)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.telefon)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.adresa)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.id_korisnik)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.id_klijent">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.id_klijent">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.id_klijent">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

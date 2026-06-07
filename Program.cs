@@ -1,7 +1,17 @@
+//DODAO
+using Microsoft.EntityFrameworkCore;
+using Auto_ServisMVC.Models;
+//-------------------------------------
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+//DODAO
+builder.Services.AddDbContext<Auto_Servis_context>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("AutoServisConnection")));
+//------------------------------
 
 var app = builder.Build();
 

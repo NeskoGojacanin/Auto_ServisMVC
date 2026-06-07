@@ -1,0 +1,73 @@
+@model Auto_ServisMVC.Models.Vozilo
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Vozilo</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.marka)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.marka)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.model)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.model)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.godiste)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.godiste)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.tablice)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.tablice)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.broj_sasije)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.broj_sasije)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.kilometraza)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.kilometraza)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.id_klijent)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.id_klijent)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Klijent)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Klijent)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.id_vozilo">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
