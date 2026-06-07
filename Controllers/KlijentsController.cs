@@ -11,10 +11,23 @@ public class KlijentsController : Controller
         _context = context;
     }
 
-    public async Task<IActionResult> Index()
+    //PRETRAGA PO IMENU 
+    public async Task<IActionResult> Index(string ime)
     {
-        return View(await _context.Klijent.ToListAsync());
+        var klijenti = _context.Klijent.AsQueryable();
+
+        if (!string.IsNullOrEmpty(ime))
+        {
+            klijenti = klijenti.Where(k => k.ime.Contains(ime));
+        }
+        return View(await klijenti.ToListAsync());
+    
+    
+    
     }
+
+
+
 
     public async Task<IActionResult> Details(int? id)
     {

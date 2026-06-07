@@ -1,14 +1,21 @@
 @model IEnumerable<Auto_ServisMVC.Models.Klijent>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Klijenti";
 }
 
-<h1>Index</h1>
+<h1>Klijenti</h1>
 
 <p>
     <a asp-action="Create">Create New</a>
 </p>
+
+<form asp-action="Index" method="get">
+    <input type="text" name="ime" placeholder="Pretraga po imenu" class="form-control" />
+    <button type="submit" class="btn btn-primary mt-2">Pretraži</button>
+</form>
+<br />
+
 <table class="table">
     <thead>
         <tr>

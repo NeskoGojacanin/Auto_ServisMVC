@@ -1,8 +1,62 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Početna";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">................Auto Servis ..............</h1>
+
+    <p class="lead">
+        Sistem za upravljanje auto servisom
+    </p>
+
+    <hr />
+
+    <p>
+        Ova aplikacija omogućava evidenciju klijenata, vozila,
+        zaposlenih, servisnih naloga, djelova i zamjenskih vozila.
+    </p>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3>Klijenti</h3>
+                <p>Pregled i upravljanje klijentima.</p>
+                <a asp-controller="Klijents" asp-action="Index" class="btn btn-primary">Otvori</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3>Vozila</h3>
+                <p>Pregled registrovanih vozila.</p>
+                <a asp-controller="Voziloes" asp-action="Index" class="btn btn-primary">Otvori</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3>Djelovi</h3>
+                <p>Pregled dostupnih djelova.</p>
+                <a asp-controller="Dios" asp-action="Index" class="btn btn-primary">Otvori</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3>Nalog usluge</h3>
+                <p>Pregled i upravljanje uslugama na nalozima.</p>
+                <a asp-controller="NalogUslugas" asp-action="Index" class="btn btn-primary">Otvori</a>
+            </div>
+        </div>
+    </div>
+
 </div>

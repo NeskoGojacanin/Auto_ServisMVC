@@ -11,11 +11,22 @@ public class DiosController : Controller
         _context = context;
     }
 
-    public async Task<IActionResult> Index()
+    //PRETRAGA PO NAZIVU DIJELA
+    public async Task<IActionResult> Index(string naziv)
     {
-        return View(await _context.Dio.ToListAsync());
-    }
+        var djelovi = _context.Dio.AsQueryable();
 
+        if (!string.IsNullOrEmpty(naziv))
+        {
+            djelovi = djelovi.Where(d => d.naziv.Contains(naziv));
+        }
+
+        return View(await djelovi.ToListAsync());
+    
+    
+    }
+    
+    
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)

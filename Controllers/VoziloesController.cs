@@ -11,11 +11,22 @@ public class VoziloesController : Controller
         _context = context;
     }
 
-    public async Task<IActionResult> Index()
+    
+    //PRETRAGA PO TABLICAMA  
+    public async Task<IActionResult> Index(string tablice)
     {
-        return View(await _context.Vozilo.ToListAsync());
-    }
+        var vozila = _context.Vozilo.AsQueryable();
 
+        if (!string.IsNullOrEmpty(tablice))
+        {
+            vozila = vozila.Where(v => v.tablice.Contains(tablice));
+        }
+
+        return View(await vozila.ToListAsync());
+    
+    
+    
+    }
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)

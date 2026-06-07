@@ -11,10 +11,34 @@ public class ServisniNalogsController : Controller
         _context = context;
     }
 
-    public async Task<IActionResult> Index()
+    //PRETRAGA NALOGA
+
+    public async Task<IActionResult> Index(string status, string prioritet, int? id_zaposleni)
     {
-        return View(await _context.ServisniNalog.ToListAsync());
+        var nalozi = _context.ServisniNalog.AsQueryable();
+
+        if (!string.IsNullOrEmpty(status))
+        {
+            bool statusBool = status == "1";
+            nalozi = nalozi.Where(n => n.status == statusBool);
+        }
+
+        if (!string.IsNullOrEmpty(prioritet))
+        {
+            nalozi = nalozi.Where(n => n.prioritet.Contains(prioritet));
+        }
+
+        if (id_zaposleni != null)
+        {
+            nalozi = nalozi.Where(n => n.id_zaposleni == id_zaposleni);
+        }
+
+        return View(await nalozi.ToListAsync());
     }
+
+
+
+
 
     public async Task<IActionResult> Details(int? id)
     {

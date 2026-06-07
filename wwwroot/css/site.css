@@ -1,22 +1,142 @@
 html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    font-size: 14px;
 }
 
 body {
-  margin-bottom: 60px;
+    background-color: #f5f7fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Glavni sadržaj */
+
+main {
+    margin-top: 20px;
+}
+
+/* Kartice */
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* Tabele */
+
+.table {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 14px;
+}
+
+    .table th {
+        background-color: #343a40;
+        color: white;
+        border: none;
+        vertical-align: middle;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+.table-hover tbody tr:hover {
+    background-color: #f1f3f5;
+}
+
+/* Forme */
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        box-shadow: none;
+        border-color: #0d6efd;
+    }
+
+/* Dugmad */
+
+.btn {
+    border-radius: 8px;
+}
+
+.btn-primary {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+/* Linkovi */
+
+a {
+    text-decoration: none;
+}
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+/* Naslovi */
+
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 600;
+    color: #212529;
+}
+
+/* CRUD akcije */
+
+.action-links a {
+    margin-right: 8px;
+}
+
+/* Responsive tabele */
+
+.table-responsive {
+    background-color: white;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+/* Footer */
+
+.footer {
+    margin-top: 30px;
+    color: #6c757d;
+}
+
+/* Mala animacija */
+
+.btn,
+.form-control,
+.form-select {
+    transition: 0.2s ease-in-out;
+}
+
+
+body {
+    padding-bottom: 70px;
+}
+
+.footer {
+    position: static !important;
+    margin-top: 40px;
+    padding: 15px 0;
+}
+
+.card {
+    border-radius: 14px;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.btn {
+    border-radius: 8px;
 }

@@ -1,15 +1,22 @@
 @model IEnumerable<Auto_ServisMVC.Models.Dio>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Djelovi";
 }
 
-<h1>Index</h1>
+<h1>Djelovi</h1>
 
 <p>
     <a asp-action="Create">Create New</a>
 </p>
 <table class="table">
+
+    <form asp-action="Index" method="get">
+        <input type="text" name="naziv" placeholder="Pretraga po nazivu dijela" class="form-control" />
+        <button type="submit" class="btn btn-primary mt-2">Pretraži</button>
+    </form>
+    <br />
+
     <thead>
         <tr>
             <th>
