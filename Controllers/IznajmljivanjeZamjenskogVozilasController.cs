@@ -2,6 +2,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Auto_ServisMVC.Models;
 
+using Microsoft.AspNetCore.Authorization;
+[Authorize]
+
 public class IznajmljivanjeZamjenskogVozilasController : Controller
 {
     private readonly Auto_Servis_context _context;
