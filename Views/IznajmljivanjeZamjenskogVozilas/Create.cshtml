@@ -1,0 +1,72 @@
+@model Auto_ServisMVC.Models.IznajmljivanjeZamjenskogVozila
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>IznajmljivanjeZamjenskogVozila</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="datum_preuzimanja" class="control-label"></label>
+                <input asp-for="datum_preuzimanja" class="form-control" />
+                <span asp-validation-for="datum_preuzimanja" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="datum_vracanja" class="control-label"></label>
+                <input asp-for="datum_vracanja" class="form-control" />
+                <span asp-validation-for="datum_vracanja" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="id_zamjensko_vozilo" class="control-label"></label>
+                <input asp-for="id_zamjensko_vozilo" class="form-control" />
+                <span asp-validation-for="id_zamjensko_vozilo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="id_klijent" class="control-label"></label>
+                <input asp-for="id_klijent" class="form-control" />
+                <span asp-validation-for="id_klijent" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="id_nalog" class="control-label"></label>
+                <input asp-for="id_nalog" class="form-control" />
+                <span asp-validation-for="id_nalog" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ZamjenskoVozilo" class="control-label"></label>
+                <input asp-for="ZamjenskoVozilo" class="form-control" />
+                <span asp-validation-for="ZamjenskoVozilo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Klijent" class="control-label"></label>
+                <input asp-for="Klijent" class="form-control" />
+                <span asp-validation-for="Klijent" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ServisniNalog" class="control-label"></label>
+                <input asp-for="ServisniNalog" class="form-control" />
+                <span asp-validation-for="ServisniNalog" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

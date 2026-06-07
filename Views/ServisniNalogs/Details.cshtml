@@ -1,0 +1,136 @@
+@model Auto_ServisMVC.Models.ServisniNalog
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>ServisniNalog</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.datum_otvaranja)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.datum_otvaranja)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.datum_zatvaranja)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.datum_zatvaranja)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.opis_kvara)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.opis_kvara)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.cijena)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.cijena)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.prioritet)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.prioritet)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.status)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.status)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.id_vozilo)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.id_vozilo)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.id_zaposleni)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.id_zaposleni)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.id_termin)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.id_termin)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Vozilo)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Vozilo)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Zaposleni)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Zaposleni)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Termin)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Termin)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Racun)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Racun)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.NalogUsluge)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.NalogUsluge)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.UgradjeniDjelovi)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.UgradjeniDjelovi)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.OcjeneKomentari)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.OcjeneKomentari)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Iznajmljivanja)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Iznajmljivanja)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.id_nalog">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

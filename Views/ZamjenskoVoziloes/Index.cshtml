@@ -1,0 +1,59 @@
+@model IEnumerable<Auto_ServisMVC.Models.ZamjenskoVozilo>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.marka)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.model)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.registracija)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Iznajmljivanja)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.marka)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.model)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.registracija)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.status)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Iznajmljivanja)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.id_zamjensko_vozilo">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.id_zamjensko_vozilo">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.id_zamjensko_vozilo">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,73 @@
+@model Auto_ServisMVC.Models.IznajmljivanjeZamjenskogVozila
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>IznajmljivanjeZamjenskogVozila</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.datum_preuzimanja)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.datum_preuzimanja)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.datum_vracanja)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.datum_vracanja)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.id_zamjensko_vozilo)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.id_zamjensko_vozilo)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.id_klijent)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.id_klijent)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.id_nalog)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.id_nalog)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ZamjenskoVozilo)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ZamjenskoVozilo)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Klijent)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Klijent)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ServisniNalog)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ServisniNalog)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.id_iznajmljivanje">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

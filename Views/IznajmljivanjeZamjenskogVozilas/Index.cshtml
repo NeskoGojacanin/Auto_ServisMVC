@@ -1,0 +1,77 @@
+@model IEnumerable<Auto_ServisMVC.Models.IznajmljivanjeZamjenskogVozila>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.datum_preuzimanja)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.datum_vracanja)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.id_zamjensko_vozilo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.id_klijent)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.id_nalog)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ZamjenskoVozilo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Klijent)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ServisniNalog)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.datum_preuzimanja)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.datum_vracanja)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.id_zamjensko_vozilo)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.id_klijent)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.id_nalog)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ZamjenskoVozilo)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Klijent)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ServisniNalog)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.id_iznajmljivanje">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.id_iznajmljivanje">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.id_iznajmljivanje">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

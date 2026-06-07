@@ -1,0 +1,71 @@
+@model IEnumerable<Auto_ServisMVC.Models.OcjenaKomentar>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ocjena)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.komentar)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.datum)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.id_klijent)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.id_nalog)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Klijent)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ServisniNalog)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.ocjena)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.komentar)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.datum)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.id_klijent)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.id_nalog)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Klijent)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ServisniNalog)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.id_ocjena">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.id_ocjena">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.id_ocjena">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

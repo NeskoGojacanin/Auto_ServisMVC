@@ -15,5 +15,29 @@ namespace Auto_ServisMVC.Models
         public DbSet<Usluga> Usluga { get; set; }
         //public DbSet<Klijent> Klijent { get; set; }
         public DbSet<Vozilo> Vozilo { get; set; }
+
+        public DbSet<Zaposleni> Zaposleni { get; set; }
+        public DbSet<Termin> Termin { get; set; }
+        public DbSet<ZamjenskoVozilo> ZamjenskoVozilo { get; set; }
+        public DbSet<ServisniNalog> ServisniNalog { get; set; }
+        public DbSet<Racun> Racun { get; set; }
+        public DbSet<OcjenaKomentar> OcjenaKomentar { get; set; }
+        public DbSet<NalogUsluga> NalogUsluga { get; set; }
+        public DbSet<UgradjeniDio> UgradjeniDio { get; set; }
+        public DbSet<IznajmljivanjeZamjenskogVozila> IznajmljivanjeZamjenskogVozila { get; set; }
+
+        //DODATO
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<NalogUsluga>()
+                .HasKey(x => new { x.id_nalog, x.id_usluga });
+
+            modelBuilder.Entity<UgradjeniDio>()
+                .HasKey(x => new { x.id_nalog, x.id_dio });
+        }
+        //-----------------------------------------------------------
+
+
+
     }
 }

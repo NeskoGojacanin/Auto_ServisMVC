@@ -1,0 +1,131 @@
+@model IEnumerable<Auto_ServisMVC.Models.ServisniNalog>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.datum_otvaranja)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.datum_zatvaranja)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.opis_kvara)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cijena)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.prioritet)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.id_vozilo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.id_zaposleni)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.id_termin)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Vozilo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Zaposleni)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Termin)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Racun)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NalogUsluge)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UgradjeniDjelovi)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OcjeneKomentari)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Iznajmljivanja)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.datum_otvaranja)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.datum_zatvaranja)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.opis_kvara)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.cijena)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.prioritet)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.status)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.id_vozilo)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.id_zaposleni)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.id_termin)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Vozilo)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Zaposleni)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Termin)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Racun)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.NalogUsluge)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.UgradjeniDjelovi)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.OcjeneKomentari)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Iznajmljivanja)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.id_nalog">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.id_nalog">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.id_nalog">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,59 @@
+@model Auto_ServisMVC.Models.Racun
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Racun</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.datum_izdavanja)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.datum_izdavanja)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ukupan_iznos)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ukupan_iznos)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.nacin_placanja)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.nacin_placanja)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.placen)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.placen)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.id_nalog)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.id_nalog)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ServisniNalog)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ServisniNalog)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.id_racun">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
