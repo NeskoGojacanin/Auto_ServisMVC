@@ -1,0 +1,53 @@
+@model IEnumerable<Auto_ServisMVC.Models.NalogUsluga>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.id_usluga)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.kolicina)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ServisniNalog)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Usluga)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.id_usluga)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.kolicina)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ServisniNalog)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Usluga)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.id_nalog">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.id_nalog">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.id_nalog">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

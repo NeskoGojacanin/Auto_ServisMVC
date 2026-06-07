@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Auto_ServisMVC.Models;
@@ -12,22 +11,21 @@ public class UslugasController : Controller
         _context = context;
     }
 
-    // GET: USLUGAS
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index()
     {
         return View(await _context.Usluga.ToListAsync());
     }
 
-    // GET: USLUGAS/Details/5
-    public async Task<IActionResult> Details(int? id_usluga)
+    public async Task<IActionResult> Details(int? id)
     {
-        if (id_usluga == null)
+        if (id == null)
         {
             return NotFound();
         }
 
         var usluga = await _context.Usluga
-            .FirstOrDefaultAsync(m => m.id_usluga == id_usluga);
+            .FirstOrDefaultAsync(m => m.id_usluga == id);
+
         if (usluga == null)
         {
             return NotFound();
@@ -36,15 +34,11 @@ public class UslugasController : Controller
         return View(usluga);
     }
 
-    // GET: USLUGAS/Create
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: USLUGAS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("id_usluga,naziv,opis,cijena,trajanje")] Usluga usluga)
@@ -55,33 +49,32 @@ public class UslugasController : Controller
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
         return View(usluga);
     }
 
-    // GET: USLUGAS/Edit/5
-    public async Task<IActionResult> Edit(int? id_usluga)
+    public async Task<IActionResult> Edit(int? id)
     {
-        if (id_usluga == null)
+        if (id == null)
         {
             return NotFound();
         }
 
-        var usluga = await _context.Usluga.FindAsync(id_usluga);
+        var usluga = await _context.Usluga.FindAsync(id);
+
         if (usluga == null)
         {
             return NotFound();
         }
+
         return View(usluga);
     }
 
-    // POST: USLUGAS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id_usluga, [Bind("id_usluga,naziv,opis,cijena,trajanje")] Usluga usluga)
+    public async Task<IActionResult> Edit(int id, [Bind("id_usluga,naziv,opis,cijena,trajanje")] Usluga usluga)
     {
-        if (id_usluga != usluga.id_usluga)
+        if (id != usluga.id_usluga)
         {
             return NotFound();
         }
@@ -99,26 +92,26 @@ public class UslugasController : Controller
                 {
                     return NotFound();
                 }
-                else
-                {
-                    throw;
-                }
+
+                throw;
             }
+
             return RedirectToAction(nameof(Index));
         }
+
         return View(usluga);
     }
 
-    // GET: USLUGAS/Delete/5
-    public async Task<IActionResult> Delete(int? id_usluga)
+    public async Task<IActionResult> Delete(int? id)
     {
-        if (id_usluga == null)
+        if (id == null)
         {
             return NotFound();
         }
 
         var usluga = await _context.Usluga
-            .FirstOrDefaultAsync(m => m.id_usluga == id_usluga);
+            .FirstOrDefaultAsync(m => m.id_usluga == id);
+
         if (usluga == null)
         {
             return NotFound();
@@ -127,23 +120,23 @@ public class UslugasController : Controller
         return View(usluga);
     }
 
-    // POST: USLUGAS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id_usluga)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var usluga = await _context.Usluga.FindAsync(id_usluga);
+        var usluga = await _context.Usluga.FindAsync(id);
+
         if (usluga != null)
         {
             _context.Usluga.Remove(usluga);
+            await _context.SaveChangesAsync();
         }
 
-        await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool UslugaExists(int? id_usluga)
+    private bool UslugaExists(int id)
     {
-        return _context.Usluga.Any(e => e.id_usluga == id_usluga);
+        return _context.Usluga.Any(e => e.id_usluga == id);
     }
 }

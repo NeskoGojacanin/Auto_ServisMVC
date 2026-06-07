@@ -34,6 +34,8 @@ namespace Auto_ServisMVC.Models
 
             modelBuilder.Entity<UgradjeniDio>()
                 .HasKey(x => new { x.id_nalog, x.id_dio });
+
+            base.OnModelCreating(modelBuilder);
         }
         //-----------------------------------------------------------
 

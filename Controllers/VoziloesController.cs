@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Auto_ServisMVC.Models;
@@ -12,22 +11,21 @@ public class VoziloesController : Controller
         _context = context;
     }
 
-    // GET: VOZILOS
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index()
     {
         return View(await _context.Vozilo.ToListAsync());
     }
 
-    // GET: VOZILOS/Details/5
-    public async Task<IActionResult> Details(int? id_vozilo)
+    public async Task<IActionResult> Details(int? id)
     {
-        if (id_vozilo == null)
+        if (id == null)
         {
             return NotFound();
         }
 
         var vozilo = await _context.Vozilo
-            .FirstOrDefaultAsync(m => m.id_vozilo == id_vozilo);
+            .FirstOrDefaultAsync(m => m.id_vozilo == id);
+
         if (vozilo == null)
         {
             return NotFound();
@@ -36,18 +34,16 @@ public class VoziloesController : Controller
         return View(vozilo);
     }
 
-    // GET: VOZILOS/Create
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: VOZILOS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("id_vozilo,marka,model,godiste,tablice,broj_sasije,kilometraza,id_klijent,Klijent")] Vozilo vozilo)
+    public async Task<IActionResult> Create(
+        [Bind("id_vozilo,marka,model,godiste,tablice,broj_sasije,kilometraza,id_klijent")]
+        Vozilo vozilo)
     {
         if (ModelState.IsValid)
         {
@@ -55,33 +51,35 @@ public class VoziloesController : Controller
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
         return View(vozilo);
     }
 
-    // GET: VOZILOS/Edit/5
-    public async Task<IActionResult> Edit(int? id_vozilo)
+    public async Task<IActionResult> Edit(int? id)
     {
-        if (id_vozilo == null)
+        if (id == null)
         {
             return NotFound();
         }
 
-        var vozilo = await _context.Vozilo.FindAsync(id_vozilo);
+        var vozilo = await _context.Vozilo.FindAsync(id);
+
         if (vozilo == null)
         {
             return NotFound();
         }
+
         return View(vozilo);
     }
 
-    // POST: VOZILOS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id_vozilo, [Bind("id_vozilo,marka,model,godiste,tablice,broj_sasije,kilometraza,id_klijent,Klijent")] Vozilo vozilo)
+    public async Task<IActionResult> Edit(
+        int id,
+        [Bind("id_vozilo,marka,model,godiste,tablice,broj_sasije,kilometraza,id_klijent")]
+        Vozilo vozilo)
     {
-        if (id_vozilo != vozilo.id_vozilo)
+        if (id != vozilo.id_vozilo)
         {
             return NotFound();
         }
@@ -99,26 +97,26 @@ public class VoziloesController : Controller
                 {
                     return NotFound();
                 }
-                else
-                {
-                    throw;
-                }
+
+                throw;
             }
+
             return RedirectToAction(nameof(Index));
         }
+
         return View(vozilo);
     }
 
-    // GET: VOZILOS/Delete/5
-    public async Task<IActionResult> Delete(int? id_vozilo)
+    public async Task<IActionResult> Delete(int? id)
     {
-        if (id_vozilo == null)
+        if (id == null)
         {
             return NotFound();
         }
 
         var vozilo = await _context.Vozilo
-            .FirstOrDefaultAsync(m => m.id_vozilo == id_vozilo);
+            .FirstOrDefaultAsync(m => m.id_vozilo == id);
+
         if (vozilo == null)
         {
             return NotFound();
@@ -127,23 +125,23 @@ public class VoziloesController : Controller
         return View(vozilo);
     }
 
-    // POST: VOZILOS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id_vozilo)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var vozilo = await _context.Vozilo.FindAsync(id_vozilo);
+        var vozilo = await _context.Vozilo.FindAsync(id);
+
         if (vozilo != null)
         {
             _context.Vozilo.Remove(vozilo);
+            await _context.SaveChangesAsync();
         }
 
-        await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool VoziloExists(int? id_vozilo)
+    private bool VoziloExists(int id)
     {
-        return _context.Vozilo.Any(e => e.id_vozilo == id_vozilo);
+        return _context.Vozilo.Any(e => e.id_vozilo == id);
     }
 }

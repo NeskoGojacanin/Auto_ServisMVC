@@ -60,7 +60,7 @@ BEGIN
         (
         datum,
         vrijeme,
-        status_t,
+        status_termina,
         id_vozilo
         )
         VALUES

@@ -12,6 +12,7 @@ namespace Auto_ServisMVC.Models
 
         public TimeSpan vrijeme { get; set; }
 
+        [Column("status_t")]
         public bool status_termina { get; set; }
 
         public int id_vozilo { get; set; }
@@ -22,3 +23,4 @@ namespace Auto_ServisMVC.Models
         public virtual ICollection<ServisniNalog>? ServisniNalozi { get; set; }
     }
 }
+

@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Auto_ServisMVC.Models;
@@ -12,76 +11,70 @@ public class IznajmljivanjeZamjenskogVozilasController : Controller
         _context = context;
     }
 
-    // GET: IZNAJMLJIVANJEZAMJENSKOGVOZILAS
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index()
     {
         return View(await _context.IznajmljivanjeZamjenskogVozila.ToListAsync());
     }
 
-    // GET: IZNAJMLJIVANJEZAMJENSKOGVOZILAS/Details/5
-    public async Task<IActionResult> Details(int? id_iznajmljivanje)
+    public async Task<IActionResult> Details(int? id)
     {
-        if (id_iznajmljivanje == null)
+        if (id == null)
         {
             return NotFound();
         }
 
-        var iznajmljivanjezamjenskogvozila = await _context.IznajmljivanjeZamjenskogVozila
-            .FirstOrDefaultAsync(m => m.id_iznajmljivanje == id_iznajmljivanje);
-        if (iznajmljivanjezamjenskogvozila == null)
+        var iznajmljivanje = await _context.IznajmljivanjeZamjenskogVozila
+            .FirstOrDefaultAsync(m => m.id_iznajmljivanje == id);
+
+        if (iznajmljivanje == null)
         {
             return NotFound();
         }
 
-        return View(iznajmljivanjezamjenskogvozila);
+        return View(iznajmljivanje);
     }
 
-    // GET: IZNAJMLJIVANJEZAMJENSKOGVOZILAS/Create
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: IZNAJMLJIVANJEZAMJENSKOGVOZILAS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("id_iznajmljivanje,datum_preuzimanja,datum_vracanja,id_zamjensko_vozilo,id_klijent,id_nalog,ZamjenskoVozilo,Klijent,ServisniNalog")] IznajmljivanjeZamjenskogVozila iznajmljivanjezamjenskogvozila)
+    public async Task<IActionResult> Create([Bind("id_iznajmljivanje,datum_preuzimanja,datum_vracanja,id_zamjensko_vozilo,id_klijent,id_nalog")] IznajmljivanjeZamjenskogVozila iznajmljivanje)
     {
         if (ModelState.IsValid)
         {
-            _context.Add(iznajmljivanjezamjenskogvozila);
+            _context.Add(iznajmljivanje);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-        return View(iznajmljivanjezamjenskogvozila);
+
+        return View(iznajmljivanje);
     }
 
-    // GET: IZNAJMLJIVANJEZAMJENSKOGVOZILAS/Edit/5
-    public async Task<IActionResult> Edit(int? id_iznajmljivanje)
+    public async Task<IActionResult> Edit(int? id)
     {
-        if (id_iznajmljivanje == null)
+        if (id == null)
         {
             return NotFound();
         }
 
-        var iznajmljivanjezamjenskogvozila = await _context.IznajmljivanjeZamjenskogVozila.FindAsync(id_iznajmljivanje);
-        if (iznajmljivanjezamjenskogvozila == null)
+        var iznajmljivanje = await _context.IznajmljivanjeZamjenskogVozila.FindAsync(id);
+
+        if (iznajmljivanje == null)
         {
             return NotFound();
         }
-        return View(iznajmljivanjezamjenskogvozila);
+
+        return View(iznajmljivanje);
     }
 
-    // POST: IZNAJMLJIVANJEZAMJENSKOGVOZILAS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id_iznajmljivanje, [Bind("id_iznajmljivanje,datum_preuzimanja,datum_vracanja,id_zamjensko_vozilo,id_klijent,id_nalog,ZamjenskoVozilo,Klijent,ServisniNalog")] IznajmljivanjeZamjenskogVozila iznajmljivanjezamjenskogvozila)
+    public async Task<IActionResult> Edit(int id, [Bind("id_iznajmljivanje,datum_preuzimanja,datum_vracanja,id_zamjensko_vozilo,id_klijent,id_nalog")] IznajmljivanjeZamjenskogVozila iznajmljivanje)
     {
-        if (id_iznajmljivanje != iznajmljivanjezamjenskogvozila.id_iznajmljivanje)
+        if (id != iznajmljivanje.id_iznajmljivanje)
         {
             return NotFound();
         }
@@ -90,60 +83,60 @@ public class IznajmljivanjeZamjenskogVozilasController : Controller
         {
             try
             {
-                _context.Update(iznajmljivanjezamjenskogvozila);
+                _context.Update(iznajmljivanje);
                 await _context.SaveChangesAsync();
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!IznajmljivanjeZamjenskogVozilaExists(iznajmljivanjezamjenskogvozila.id_iznajmljivanje))
+                if (!IznajmljivanjeZamjenskogVozilaExists(iznajmljivanje.id_iznajmljivanje))
                 {
                     return NotFound();
                 }
-                else
-                {
-                    throw;
-                }
+
+                throw;
             }
+
             return RedirectToAction(nameof(Index));
         }
-        return View(iznajmljivanjezamjenskogvozila);
+
+        return View(iznajmljivanje);
     }
 
-    // GET: IZNAJMLJIVANJEZAMJENSKOGVOZILAS/Delete/5
-    public async Task<IActionResult> Delete(int? id_iznajmljivanje)
+    public async Task<IActionResult> Delete(int? id)
     {
-        if (id_iznajmljivanje == null)
+        if (id == null)
         {
             return NotFound();
         }
 
-        var iznajmljivanjezamjenskogvozila = await _context.IznajmljivanjeZamjenskogVozila
-            .FirstOrDefaultAsync(m => m.id_iznajmljivanje == id_iznajmljivanje);
-        if (iznajmljivanjezamjenskogvozila == null)
+        var iznajmljivanje = await _context.IznajmljivanjeZamjenskogVozila
+            .FirstOrDefaultAsync(m => m.id_iznajmljivanje == id);
+
+        if (iznajmljivanje == null)
         {
             return NotFound();
         }
 
-        return View(iznajmljivanjezamjenskogvozila);
+        return View(iznajmljivanje);
     }
 
-    // POST: IZNAJMLJIVANJEZAMJENSKOGVOZILAS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id_iznajmljivanje)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var iznajmljivanjezamjenskogvozila = await _context.IznajmljivanjeZamjenskogVozila.FindAsync(id_iznajmljivanje);
-        if (iznajmljivanjezamjenskogvozila != null)
+        var iznajmljivanje = await _context.IznajmljivanjeZamjenskogVozila.FindAsync(id);
+
+        if (iznajmljivanje != null)
         {
-            _context.IznajmljivanjeZamjenskogVozila.Remove(iznajmljivanjezamjenskogvozila);
+            _context.IznajmljivanjeZamjenskogVozila.Remove(iznajmljivanje);
+            await _context.SaveChangesAsync();
         }
 
-        await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool IznajmljivanjeZamjenskogVozilaExists(int? id_iznajmljivanje)
+    private bool IznajmljivanjeZamjenskogVozilaExists(int id)
     {
-        return _context.IznajmljivanjeZamjenskogVozila.Any(e => e.id_iznajmljivanje == id_iznajmljivanje);
+        return _context.IznajmljivanjeZamjenskogVozila.Any(e => e.id_iznajmljivanje == id);
     }
 }

@@ -1,0 +1,48 @@
+@model Auto_ServisMVC.Models.NalogUsluga
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>NalogUsluga</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="id_usluga" class="control-label"></label>
+                <input asp-for="id_usluga" class="form-control" />
+                <span asp-validation-for="id_usluga" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="kolicina" class="control-label"></label>
+                <input asp-for="kolicina" class="form-control" />
+                <span asp-validation-for="kolicina" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ServisniNalog" class="control-label"></label>
+                <input asp-for="ServisniNalog" class="form-control" />
+                <span asp-validation-for="ServisniNalog" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Usluga" class="control-label"></label>
+                <input asp-for="Usluga" class="form-control" />
+                <span asp-validation-for="Usluga" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

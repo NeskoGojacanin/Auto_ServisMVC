@@ -1,7 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Auto_ServisMVC.Models
 {
+    [Table("UgradjeniDio")]
     public class UgradjeniDio
     {
         public int id_nalog { get; set; }
@@ -11,9 +13,9 @@ namespace Auto_ServisMVC.Models
         public int kolicina { get; set; }
 
         [ForeignKey("id_nalog")]
-        public virtual ServisniNalog? ServisniNalog { get; set; }
+        public ServisniNalog ServisniNalog { get; set; }
 
         [ForeignKey("id_dio")]
-        public virtual Dio? Dio { get; set; }
+        public Dio Dio { get; set; }
     }
 }

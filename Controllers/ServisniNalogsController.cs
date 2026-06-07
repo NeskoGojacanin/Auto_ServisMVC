@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Auto_ServisMVC.Models;
@@ -12,22 +11,21 @@ public class ServisniNalogsController : Controller
         _context = context;
     }
 
-    // GET: SERVISNINALOGS
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index()
     {
         return View(await _context.ServisniNalog.ToListAsync());
     }
 
-    // GET: SERVISNINALOGS/Details/5
-    public async Task<IActionResult> Details(int? id_nalog)
+    public async Task<IActionResult> Details(int? id)
     {
-        if (id_nalog == null)
+        if (id == null)
         {
             return NotFound();
         }
 
         var servisninalog = await _context.ServisniNalog
-            .FirstOrDefaultAsync(m => m.id_nalog == id_nalog);
+            .FirstOrDefaultAsync(m => m.id_nalog == id);
+
         if (servisninalog == null)
         {
             return NotFound();
@@ -36,18 +34,16 @@ public class ServisniNalogsController : Controller
         return View(servisninalog);
     }
 
-    // GET: SERVISNINALOGS/Create
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: SERVISNINALOGS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("id_nalog,datum_otvaranja,datum_zatvaranja,opis_kvara,cijena,prioritet,status,id_vozilo,id_zaposleni,id_termin,Vozilo,Zaposleni,Termin,Racun,NalogUsluge,UgradjeniDjelovi,OcjeneKomentari,Iznajmljivanja")] ServisniNalog servisninalog)
+    public async Task<IActionResult> Create(
+        [Bind("id_nalog,datum_otvaranja,datum_zatvaranja,opis_kvara,cijena,prioritet,status,id_vozilo,id_zaposleni,id_termin")]
+        ServisniNalog servisninalog)
     {
         if (ModelState.IsValid)
         {
@@ -55,33 +51,35 @@ public class ServisniNalogsController : Controller
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
         return View(servisninalog);
     }
 
-    // GET: SERVISNINALOGS/Edit/5
-    public async Task<IActionResult> Edit(int? id_nalog)
+    public async Task<IActionResult> Edit(int? id)
     {
-        if (id_nalog == null)
+        if (id == null)
         {
             return NotFound();
         }
 
-        var servisninalog = await _context.ServisniNalog.FindAsync(id_nalog);
+        var servisninalog = await _context.ServisniNalog.FindAsync(id);
+
         if (servisninalog == null)
         {
             return NotFound();
         }
+
         return View(servisninalog);
     }
 
-    // POST: SERVISNINALOGS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id_nalog, [Bind("id_nalog,datum_otvaranja,datum_zatvaranja,opis_kvara,cijena,prioritet,status,id_vozilo,id_zaposleni,id_termin,Vozilo,Zaposleni,Termin,Racun,NalogUsluge,UgradjeniDjelovi,OcjeneKomentari,Iznajmljivanja")] ServisniNalog servisninalog)
+    public async Task<IActionResult> Edit(
+        int id,
+        [Bind("id_nalog,datum_otvaranja,datum_zatvaranja,opis_kvara,cijena,prioritet,status,id_vozilo,id_zaposleni,id_termin")]
+        ServisniNalog servisninalog)
     {
-        if (id_nalog != servisninalog.id_nalog)
+        if (id != servisninalog.id_nalog)
         {
             return NotFound();
         }
@@ -99,26 +97,26 @@ public class ServisniNalogsController : Controller
                 {
                     return NotFound();
                 }
-                else
-                {
-                    throw;
-                }
+
+                throw;
             }
+
             return RedirectToAction(nameof(Index));
         }
+
         return View(servisninalog);
     }
 
-    // GET: SERVISNINALOGS/Delete/5
-    public async Task<IActionResult> Delete(int? id_nalog)
+    public async Task<IActionResult> Delete(int? id)
     {
-        if (id_nalog == null)
+        if (id == null)
         {
             return NotFound();
         }
 
         var servisninalog = await _context.ServisniNalog
-            .FirstOrDefaultAsync(m => m.id_nalog == id_nalog);
+            .FirstOrDefaultAsync(m => m.id_nalog == id);
+
         if (servisninalog == null)
         {
             return NotFound();
@@ -127,23 +125,23 @@ public class ServisniNalogsController : Controller
         return View(servisninalog);
     }
 
-    // POST: SERVISNINALOGS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id_nalog)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var servisninalog = await _context.ServisniNalog.FindAsync(id_nalog);
+        var servisninalog = await _context.ServisniNalog.FindAsync(id);
+
         if (servisninalog != null)
         {
             _context.ServisniNalog.Remove(servisninalog);
+            await _context.SaveChangesAsync();
         }
 
-        await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool ServisniNalogExists(int? id_nalog)
+    private bool ServisniNalogExists(int id)
     {
-        return _context.ServisniNalog.Any(e => e.id_nalog == id_nalog);
+        return _context.ServisniNalog.Any(e => e.id_nalog == id);
     }
 }

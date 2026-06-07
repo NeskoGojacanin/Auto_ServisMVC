@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Auto_ServisMVC.Models;
@@ -12,22 +11,21 @@ public class KlijentsController : Controller
         _context = context;
     }
 
-    // GET: KLIJENTS
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index()
     {
         return View(await _context.Klijent.ToListAsync());
     }
 
-    // GET: KLIJENTS/Details/5
-    public async Task<IActionResult> Details(int? id_klijent)
+    public async Task<IActionResult> Details(int? id)
     {
-        if (id_klijent == null)
+        if (id == null)
         {
             return NotFound();
         }
 
         var klijent = await _context.Klijent
-            .FirstOrDefaultAsync(m => m.id_klijent == id_klijent);
+            .FirstOrDefaultAsync(m => m.id_klijent == id);
+
         if (klijent == null)
         {
             return NotFound();
@@ -36,15 +34,11 @@ public class KlijentsController : Controller
         return View(klijent);
     }
 
-    // GET: KLIJENTS/Create
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: KLIJENTS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("id_klijent,ime,prezime,telefon,adresa,id_korisnik")] Klijent klijent)
@@ -55,33 +49,32 @@ public class KlijentsController : Controller
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
         return View(klijent);
     }
 
-    // GET: KLIJENTS/Edit/5
-    public async Task<IActionResult> Edit(int? id_klijent)
+    public async Task<IActionResult> Edit(int? id)
     {
-        if (id_klijent == null)
+        if (id == null)
         {
             return NotFound();
         }
 
-        var klijent = await _context.Klijent.FindAsync(id_klijent);
+        var klijent = await _context.Klijent.FindAsync(id);
+
         if (klijent == null)
         {
             return NotFound();
         }
+
         return View(klijent);
     }
 
-    // POST: KLIJENTS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id_klijent, [Bind("id_klijent,ime,prezime,telefon,adresa,id_korisnik")] Klijent klijent)
+    public async Task<IActionResult> Edit(int id, [Bind("id_klijent,ime,prezime,telefon,adresa,id_korisnik")] Klijent klijent)
     {
-        if (id_klijent != klijent.id_klijent)
+        if (id != klijent.id_klijent)
         {
             return NotFound();
         }
@@ -99,26 +92,26 @@ public class KlijentsController : Controller
                 {
                     return NotFound();
                 }
-                else
-                {
-                    throw;
-                }
+
+                throw;
             }
+
             return RedirectToAction(nameof(Index));
         }
+
         return View(klijent);
     }
 
-    // GET: KLIJENTS/Delete/5
-    public async Task<IActionResult> Delete(int? id_klijent)
+    public async Task<IActionResult> Delete(int? id)
     {
-        if (id_klijent == null)
+        if (id == null)
         {
             return NotFound();
         }
 
         var klijent = await _context.Klijent
-            .FirstOrDefaultAsync(m => m.id_klijent == id_klijent);
+            .FirstOrDefaultAsync(m => m.id_klijent == id);
+
         if (klijent == null)
         {
             return NotFound();
@@ -127,23 +120,23 @@ public class KlijentsController : Controller
         return View(klijent);
     }
 
-    // POST: KLIJENTS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id_klijent)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var klijent = await _context.Klijent.FindAsync(id_klijent);
+        var klijent = await _context.Klijent.FindAsync(id);
+
         if (klijent != null)
         {
             _context.Klijent.Remove(klijent);
+            await _context.SaveChangesAsync();
         }
 
-        await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool KlijentExists(int? id_klijent)
+    private bool KlijentExists(int id)
     {
-        return _context.Klijent.Any(e => e.id_klijent == id_klijent);
+        return _context.Klijent.Any(e => e.id_klijent == id);
     }
 }

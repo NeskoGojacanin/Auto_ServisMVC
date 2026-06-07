@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Auto_ServisMVC.Models;
@@ -12,22 +11,21 @@ public class ZamjenskoVoziloesController : Controller
         _context = context;
     }
 
-    // GET: ZAMJENSKOVOZILOS
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index()
     {
         return View(await _context.ZamjenskoVozilo.ToListAsync());
     }
 
-    // GET: ZAMJENSKOVOZILOS/Details/5
-    public async Task<IActionResult> Details(int? id_zamjensko_vozilo)
+    public async Task<IActionResult> Details(int? id)
     {
-        if (id_zamjensko_vozilo == null)
+        if (id == null)
         {
             return NotFound();
         }
 
         var zamjenskovozilo = await _context.ZamjenskoVozilo
-            .FirstOrDefaultAsync(m => m.id_zamjensko_vozilo == id_zamjensko_vozilo);
+            .FirstOrDefaultAsync(m => m.id_zamjensko_vozilo == id);
+
         if (zamjenskovozilo == null)
         {
             return NotFound();
@@ -36,18 +34,16 @@ public class ZamjenskoVoziloesController : Controller
         return View(zamjenskovozilo);
     }
 
-    // GET: ZAMJENSKOVOZILOS/Create
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: ZAMJENSKOVOZILOS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("id_zamjensko_vozilo,marka,model,registracija,status,Iznajmljivanja")] ZamjenskoVozilo zamjenskovozilo)
+    public async Task<IActionResult> Create(
+        [Bind("id_zamjensko_vozilo,marka,model,registracija,status")]
+        ZamjenskoVozilo zamjenskovozilo)
     {
         if (ModelState.IsValid)
         {
@@ -55,33 +51,35 @@ public class ZamjenskoVoziloesController : Controller
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
         return View(zamjenskovozilo);
     }
 
-    // GET: ZAMJENSKOVOZILOS/Edit/5
-    public async Task<IActionResult> Edit(int? id_zamjensko_vozilo)
+    public async Task<IActionResult> Edit(int? id)
     {
-        if (id_zamjensko_vozilo == null)
+        if (id == null)
         {
             return NotFound();
         }
 
-        var zamjenskovozilo = await _context.ZamjenskoVozilo.FindAsync(id_zamjensko_vozilo);
+        var zamjenskovozilo = await _context.ZamjenskoVozilo.FindAsync(id);
+
         if (zamjenskovozilo == null)
         {
             return NotFound();
         }
+
         return View(zamjenskovozilo);
     }
 
-    // POST: ZAMJENSKOVOZILOS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id_zamjensko_vozilo, [Bind("id_zamjensko_vozilo,marka,model,registracija,status,Iznajmljivanja")] ZamjenskoVozilo zamjenskovozilo)
+    public async Task<IActionResult> Edit(
+        int id,
+        [Bind("id_zamjensko_vozilo,marka,model,registracija,status")]
+        ZamjenskoVozilo zamjenskovozilo)
     {
-        if (id_zamjensko_vozilo != zamjenskovozilo.id_zamjensko_vozilo)
+        if (id != zamjenskovozilo.id_zamjensko_vozilo)
         {
             return NotFound();
         }
@@ -99,26 +97,26 @@ public class ZamjenskoVoziloesController : Controller
                 {
                     return NotFound();
                 }
-                else
-                {
-                    throw;
-                }
+
+                throw;
             }
+
             return RedirectToAction(nameof(Index));
         }
+
         return View(zamjenskovozilo);
     }
 
-    // GET: ZAMJENSKOVOZILOS/Delete/5
-    public async Task<IActionResult> Delete(int? id_zamjensko_vozilo)
+    public async Task<IActionResult> Delete(int? id)
     {
-        if (id_zamjensko_vozilo == null)
+        if (id == null)
         {
             return NotFound();
         }
 
         var zamjenskovozilo = await _context.ZamjenskoVozilo
-            .FirstOrDefaultAsync(m => m.id_zamjensko_vozilo == id_zamjensko_vozilo);
+            .FirstOrDefaultAsync(m => m.id_zamjensko_vozilo == id);
+
         if (zamjenskovozilo == null)
         {
             return NotFound();
@@ -127,23 +125,23 @@ public class ZamjenskoVoziloesController : Controller
         return View(zamjenskovozilo);
     }
 
-    // POST: ZAMJENSKOVOZILOS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id_zamjensko_vozilo)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var zamjenskovozilo = await _context.ZamjenskoVozilo.FindAsync(id_zamjensko_vozilo);
+        var zamjenskovozilo = await _context.ZamjenskoVozilo.FindAsync(id);
+
         if (zamjenskovozilo != null)
         {
             _context.ZamjenskoVozilo.Remove(zamjenskovozilo);
+            await _context.SaveChangesAsync();
         }
 
-        await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool ZamjenskoVoziloExists(int? id_zamjensko_vozilo)
+    private bool ZamjenskoVoziloExists(int id)
     {
-        return _context.ZamjenskoVozilo.Any(e => e.id_zamjensko_vozilo == id_zamjensko_vozilo);
+        return _context.ZamjenskoVozilo.Any(e => e.id_zamjensko_vozilo == id);
     }
 }
